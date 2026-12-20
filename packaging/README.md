@@ -38,11 +38,11 @@ The same day, in a Debian unstable container (forky/sid, arm64, under Colima), w
 - Both autopkgtests pass on the installed package.
 - Debian's fonts are not byte-identical to the ones in `fonts/`. In about a dozen symbols (@, °, ℗, smiley faces, ☕, 🤖 and a few phonetic and math signs) the conversion to TrueType curves splits a curve at another point or rounds a point by 1 unit. Debian's tool versions on macOS show the same, so it comes from floating-point differences between the two systems. No letter of the Macedonian alphabet is affected, and every difference stays within the converter's 1-unit tolerance.
 
-Not checked: `makepkg` and `namcap` on Arch. Added after the container run, when the sources moved to GitHub, and not yet through lintian or uscan: `debian/upstream/metadata` and the watch file's reading of the GitHub releases.
+Not checked: `makepkg` and `namcap` on Arch. Added after the container run, when the sources moved to GitHub: `debian/upstream/metadata` and the watch file's reading of the GitHub releases. Neither has been through lintian or uscan, but GitHub's release list holds exactly one link that matches the watch file's pattern: the v1.100 tarball.
 
 ## Steps
 
-1. On GitHub, make the release `v1.100` from the tag of that name and attach the two release files.
+1. Done on 20 Dec 2026: the release [v1.100](https://github.com/dragansah/kandilo-fonts/releases/tag/v1.100) carries both files, which download byte-identical to `dist/`. For a new version, run `make_release.py`, tag the commit, and attach the two new files to a release of that tag.
 2. After any change to the package, check it again in a Debian unstable container, from a folder holding the tarball and a copy of this repository's `packaging/debian`:
 
    ```bash
