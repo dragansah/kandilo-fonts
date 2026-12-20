@@ -1,0 +1,11 @@
+pkgbase = ttf-kandilo
+	pkgdesc = Serif and sans-serif fonts with a Macedonian italic (Kandilo, Kandilo Sans)
+	pkgver = 1.100
+	pkgrel = 1
+	url = https://www.kandilo.mk
+	arch = any
+	license = OFL-1.1
+	source = https://github.com/dragansah/kandilo-fonts/releases/download/v1.100/kandilo-fonts-1.100.zip
+	sha256sums = 5ca035918f48db491cce61cf0154508c2bc3a844fac23c2f2fb426796cad6156
+
+pkgname = ttf-kandilo

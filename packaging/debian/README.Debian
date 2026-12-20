@@ -1,0 +1,22 @@
+fonts-kandilo for Debian
+------------------------
+
+The package installs /etc/fonts/conf.d/56-kandilo.conf, which makes Kandilo
+the preferred serif font for text in Macedonian (lang mk). Requests for a
+named family are left alone.
+
+/usr/share/fontconfig/conf.avail/56-kandilo-sans.conf does the same for
+Kandilo Sans as the sans-serif font. It is off by default, because with a
+Macedonian locale it also changes the desktop's interface font. To turn it
+on for one user:
+
+  mkdir -p ~/.config/fontconfig/conf.d
+  ln -s /usr/share/fontconfig/conf.avail/56-kandilo-sans.conf \
+        ~/.config/fontconfig/conf.d/
+
+To turn it on for everyone, link it into /etc/fonts/conf.d instead.
+
+The font files are installed without the axis tags in their names:
+upstream's Kandilo[opsz,wght].ttf is Kandilo.ttf here.
+
+ -- Dragan Shahpaski <dragan.sahpaski@sorsix.com>  Sun, 20 Dec 2026 13:53:04 +0100

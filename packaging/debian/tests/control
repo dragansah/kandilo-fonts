@@ -1,0 +1,5 @@
+Tests: fontconfig
+Depends: @, fontconfig, fonts-dejavu-core
+
+Tests: shaping
+Depends: @, libharfbuzz-bin

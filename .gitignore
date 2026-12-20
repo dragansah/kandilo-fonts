@@ -1,0 +1,6 @@
+.venv/
+/upstream/
+build/
+__pycache__/
+.pytest_cache/
+dist/

@@ -1,0 +1,44 @@
+To: submit@bugs.debian.org
+Subject: ITP: fonts-kandilo -- serif and sans-serif fonts with a Macedonian italic
+
+Package: wnpp
+Severity: wishlist
+Owner: Dragan Shahpaski <dragan.sahpaski@sorsix.com>
+X-Debbugs-Cc: debian-devel@lists.debian.org, debian-fonts@lists.debian.org
+
+* Package name    : fonts-kandilo
+  Version         : 1.100
+  Upstream Contact: Dragan Shahpaski <dragan.sahpaski@sorsix.com>
+* URL             : https://www.kandilo.mk
+* License         : OFL-1.1
+  Description     : serif and sans-serif fonts with a Macedonian italic
+
+Kandilo is a serif font made from Adobe's Source Serif 4, and Kandilo
+Sans a sans-serif font made from Adobe's Source Sans 3. In text tagged
+as Macedonian, their italic г, д, п, т and ѓ take the shapes taught in
+Macedonian schools, and б keeps its usual shape.
+
+Both families are variable fonts with weights from 200 to 900, and
+Kandilo also has optical sizes from 8 to 60. The editions "Kandilo MK"
+and "Kandilo Sans MK" use the Macedonian italic with no language tag,
+for applications that cannot tag text by language.
+
+The package builds both families with fontmake from Adobe's sources,
+which the upstream release carries, so the build needs no network. It
+runs the upstream tests at build time (178 tests of names, shaping and
+outlines) and has two autopkgtests, with hb-shape and fc-match. It
+installs a fontconfig rule that makes Kandilo the preferred serif for
+Macedonian text, and ships a second rule, for Kandilo Sans as the
+sans-serif, turned off. The sources are at
+https://github.com/dragansah/kandilo-fonts.
+
+Why it is useful: fonts already in Debian, such as DejaVu Serif,
+Liberation Serif and Noto Serif, also change their italic for text
+tagged as Macedonian, each with a different set of letters. In DejaVu
+Serif and Noto Serif б changes as well, and in Liberation Serif ѓ keeps
+its general form. Kandilo changes г, д, п, т and ѓ and keeps б, and it
+pairs a serif with a sans-serif drawn to go with it.
+
+How I plan to maintain it: within the Debian Fonts Task Force. I am the
+upstream author and not a Debian Developer, so I am looking for a
+sponsor.

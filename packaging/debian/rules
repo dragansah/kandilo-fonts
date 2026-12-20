@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+# Both families are built from Adobe's sources, which the upstream release
+# carries in upstream/; nothing is downloaded.
+
+FONTDIR := debian/fonts-kandilo/usr/share/fonts/truetype/kandilo
+
+# The fonts are installed below, not by dh_auto_install.
+%:
+	dh $@ --without=single-binary
+
+override_dh_auto_build:
+	scripts/fetch_upstream.sh
+	python3 scripts/build.py
+	python3 scripts/build_sans.py
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	python3 -m pytest -q -p no:cacheprovider tests
+endif
+
+# The file names lose their axis tags: Kandilo[opsz,wght].ttf becomes Kandilo.ttf.
+override_dh_auto_install:
+	for f in fonts/ttf/*.ttf; do \
+		name=$$(basename "$$f" | sed 's/\[[a-z,]*\]//'); \
+		install -D -m 0644 "$$f" "$(FONTDIR)/$$name"; \
+	done
+
+# What the build made: build/ and fonts/ (the release ships no fonts/)
+override_dh_auto_clean:
+	rm -rf build fonts .pytest_cache
+	find . -name __pycache__ -prune -exec rm -rf {} +

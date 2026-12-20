@@ -1,0 +1,34 @@
+# Settings for scripts/build.py. Change a value, rebuild, run the tests.
+
+[family]
+# Kandilo / Кандило, the lamp before an icon: chosen 15 Dec 2026 (see naming.md).
+# The OFL reserves "Source", so it may never appear in the name. Keep the name
+# short: "Kandilo MK Subhead ExtraLight" must fit Windows' 31-character limit.
+name = "Kandilo"
+ps_name = "Kandilo"              # no spaces; used in file and PostScript names
+edition_suffix = "MK"            # the Macedonian edition: "Kandilo MK"
+version = "1.100"                # counts on from Premin Serif 1.0, the 11 Dec binary patch
+# The author and copyright holder: Dragan Shahpaski, his choice and spelling (15 Dec 2026).
+copyright_holder = "Dragan Shahpaski"
+designer = "Dragan Shahpaski"     # name ID 9, followed by credit to Frank Grießhammer
+designer_url = "https://www.linkedin.com/in/dragan-sahpaski"   # name ID 12
+vendor_id = "NONE"               # four letters; register one with Microsoft before release
+
+[sans]
+# Kandilo Sans, for headings and titles (20 Dec 2026): Adobe drew Source Serif to go
+# with Source Sans, so scripts/build_sans.py gives Source Sans 3 the same Macedonian
+# italic. It shares the version, author and the [macedonian] choices; its edition is
+# "Kandilo Sans MK".
+name = "Kandilo Sans"
+ps_name = "KandiloSans"
+
+[macedonian]
+# How the italic ѓ is drawn under the Macedonian language tag.
+#   "bar"   = ī with an acute: ѓ follows г (2022 school textbook, Noto, Charis)
+#   "nobar" = ı with an acute and no bar (1945 decree, Kepeski 1946)
+gje = "bar"
+
+# Italic б under the Macedonian language tag.
+#   "6"     = the ordinary б (Dzurovski's fonts; the safer default)
+#   "delta" = the δ-form б
+italic_be = "6"

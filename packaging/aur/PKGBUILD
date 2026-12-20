@@ -1,0 +1,32 @@
+# Maintainer: Dragan Shahpaski <dragan dot sahpaski at sorsix dot com>
+
+pkgname=ttf-kandilo
+pkgver=1.100
+pkgrel=1
+pkgdesc='Serif and sans-serif fonts with a Macedonian italic (Kandilo, Kandilo Sans)'
+arch=('any')
+url='https://www.kandilo.mk'
+license=('OFL-1.1')
+source=("https://github.com/dragansah/kandilo-fonts/releases/download/v${pkgver}/kandilo-fonts-${pkgver}.zip")
+sha256sums=('5ca035918f48db491cce61cf0154508c2bc3a844fac23c2f2fb426796cad6156')
+
+package() {
+  cd "kandilo-fonts-${pkgver}"
+
+  # Kandilo[opsz,wght].ttf is installed as Kandilo.ttf
+  local font
+  for font in ttf/*.ttf; do
+    font=${font#ttf/}
+    install -Dm644 "ttf/${font}" "${pkgdir}/usr/share/fonts/${pkgname}/${font/\[*\]/}"
+  done
+
+  # Kandilo as the serif for Macedonian text, on by default;
+  # 56-kandilo-sans.conf (Kandilo Sans as the sans-serif) is off by default.
+  install -Dm644 -t "${pkgdir}/usr/share/fontconfig/conf.avail/" \
+    fontconfig/56-kandilo.conf fontconfig/56-kandilo-sans.conf
+  install -dm755 "${pkgdir}/usr/share/fontconfig/conf.default"
+  ln -s ../conf.avail/56-kandilo.conf "${pkgdir}/usr/share/fontconfig/conf.default/56-kandilo.conf"
+
+  install -Dm644 OFL.txt "${pkgdir}/usr/share/licenses/${pkgname}/OFL.txt"
+  install -Dm644 README.txt "${pkgdir}/usr/share/doc/${pkgname}/README.txt"
+}

@@ -1,0 +1,7 @@
+# Keep notes, local Vercel files, secrets and local build output out of the upload
+README.md
+.env*
+.gitignore
+node_modules
+.next
+out

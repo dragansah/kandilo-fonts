@@ -1,0 +1,21 @@
+#!/bin/sh
+# 56-kandilo.conf makes Kandilo the serif for Macedonian text and changes
+# nothing else.
+set -eu
+expect() {
+	got=$(fc-match -f '%{family[0]}' "$1")
+	if [ "$got" != "$2" ]; then
+		echo "FAIL: fc-match '$1' gave '$got', expected '$2'"
+		exit 1
+	fi
+	echo "ok: $1 -> $got"
+}
+expect 'serif:lang=mk' 'Kandilo'
+expect 'serif:lang=mk-mk' 'Kandilo'
+expect 'serif:lang=mk:slant=italic' 'Kandilo'
+expect 'serif:lang=en' 'DejaVu Serif'
+expect 'DejaVu Serif:lang=mk' 'DejaVu Serif'
+expect 'sans-serif:lang=mk' 'DejaVu Sans'
+expect 'Kandilo Sans' 'Kandilo Sans'
+expect 'Kandilo MK' 'Kandilo MK'
+expect 'Kandilo Sans MK' 'Kandilo Sans MK'

@@ -1,0 +1,64 @@
+# Kandilo site
+
+The specimen and download page for Kandilo, in Macedonian at `/` and English at `/en/`. Next.js 16, exported as static files, for Vercel.
+
+Macedonian only (Dragan, 18 Dec 2026): the page names and shows no other language, and the italic is compared only with the Macedonian roman. The same goes for the README in the download zip, written in `scripts/sync-fonts.mjs`.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:8141, or "kandilo-site" in .claude/launch.json
+npm run build    # the static site, in out/
+```
+
+"kandilo-site-export" in `.claude/launch.json` serves `out/` on port 8142: the same files Vercel serves.
+
+## After a font rebuild
+
+Rebuild the fonts in `kandilo/` first (`.venv/bin/python scripts/build.py`), then here:
+
+```bash
+npm run fonts    # web fonts into app/fonts, the download zip, content/release.json
+npm run images   # share cards and the touch icon (needs hb-view and rsvg-convert)
+```
+
+The version number, file names, zip, author and LinkedIn address all come from `../font.toml`, so a new version updates the page without editing it. Only the Cyrillic spelling of the author's name, Драган Шахпаски, is written in `content/mk.ts` and in the zip's README text.
+
+## Deploy to Vercel
+
+From this folder:
+
+```bash
+vercel deploy          # a preview address
+vercel deploy --prod   # production
+```
+
+This folder is linked to the Vercel project `kandilo` (team "dragansahpaski-4950's projects"). The production address is https://www.kandilo.mk (kandilo.mk redirects there), and anyone can open it. The domain was added on 16 Dec 2026; since then the first address, kandilo-delta.vercel.app, answers 404. A preview needs a Vercel sign-in. The repo's GitLab is internal, so Vercel can't build from Git; deploy with the CLI.
+
+The first deploy, on 15 Dec 2026, went to production although it was sent as a preview (`--target preview`). Vercel does that with every new project's first deploy.
+
+Vercel uploads only this folder. That's why the fonts, the zip and the images are copies kept and committed here, not links to `../fonts`.
+
+## Going public
+
+The site starts hidden from search engines. `LIVE = false` in `lib/site.ts` puts `noindex` on every page and closes `robots.txt`. When the font is ready to announce:
+
+1. Set `LIVE = true`.
+2. Deploy with `--prod`.
+
+Canonical links, the sitemap and the share cards use https://www.kandilo.mk, set in `lib/site.ts`.
+
+## Files
+
+- `content/mk.ts`, `content/en.ts`: all the text. `_word_` sets a word in the Macedonian italic.
+- `components/Site.tsx`: the page. `components/TypeTester.tsx`: the tester.
+- `app/globals.css`: all the styles.
+- `vercel.json`: security headers, which a static export can't send itself.
+- `scripts/sync-fonts.mjs` and `scripts/share_images.py`: the two generators above.
+
+## Fonts
+
+The site uses only Kandilo, which is under the OFL. Every specimen has a `lang` attribute, because the Macedonian forms depend on it.
+
+Don't add the repo's other fonts. Neither Skola nor Garamond Premier Pro comes with a licence for web use.

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Under the Macedonian tag the italic г д п т ѓ take the Macedonian forms and
+# б stays ordinary; the MK editions do the same with no tag.
+set -eu
+export LC_ALL=C.UTF-8
+dir=/usr/share/fonts/truetype/kandilo
+expect() {
+	got=$(hb-shape --no-positions --no-clusters --language="$2" "$dir/$1" "бгдптѓ")
+	if [ "$got" != "$3" ]; then
+		echo "FAIL: $1 under $2 gave $got, expected $3"
+		exit 1
+	fi
+	echo "ok: $1 $2 $got"
+}
+serif='[uni0431|uni0433.srb|uni0434.srb|uni043F.srb|uni0442.srb|uni0453.mkd]'
+sans='[uni0431|uni0433.a|uni0434.c|uni043F.a|uni0442.a|uni0453.c]'
+upright='[uni0431|uni0433|uni0434|uni043F|uni0442|uni0453]'
+expect Kandilo-Italic.ttf mk "$serif"
+expect KandiloMK-Italic.ttf und "$serif"
+expect KandiloSans-Italic.ttf mk "$sans"
+expect KandiloSansMK-Italic.ttf und "$sans"
+expect Kandilo.ttf mk "$upright"
+expect KandiloSans.ttf mk "$upright"
