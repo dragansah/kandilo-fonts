@@ -1,7 +1,7 @@
 # Not sent. File at https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&format=fedora-review
 # from the Bugzilla account with the same email as the Fedora account, and
-# add FE-NEEDSPONSOR to "Blocks". The SRPM URL works only once the source RPM
-# is attached to the GitHub release.
+# add FE-NEEDSPONSOR to "Blocks". Both URLs work: the spec is on GitHub's
+# main branch, and the source RPM is on the release v1.100 since 20 Dec 2026.
 
 Summary: Review Request: kandilo-fonts - Serif and sans-serif fonts with a Macedonian italic
 
