@@ -45,6 +45,10 @@ time, plus two autopkgtests (hb-shape and fc-match). It installs
 and ships 56-kandilo-sans.conf for the sans-serif, turned off, since
 with a Macedonian locale it would also change the desktop font.
 
+The lintian warnings on the mentors page come from its older tools:
+with lintian 2.144.0 and debhelper 14.5 from unstable, the source is
+clean apart from pedantic and experimental tags.
+
 For the Debian Fonts Team, in Cc, two questions where your view would
 help:
 
