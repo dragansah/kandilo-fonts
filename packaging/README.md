@@ -1,17 +1,20 @@
 # Kandilo for Linux distributions
 
-Two packages of Kandilo and Kandilo Sans, prepared on 20 Dec 2026. Nothing is published or sent yet.
+Packages of Kandilo and Kandilo Sans for Debian, Arch and Fedora, prepared on 20 Dec 2026. Debian's is on mentors.debian.net, waiting for a sponsor; Arch's and Fedora's are not published yet.
 
 | Folder | Package |
 |---|---|
 | `debian/` | **fonts-kandilo** for Debian, and from Debian for Ubuntu. It builds both families from the source release and installs them to `/usr/share/fonts/truetype/kandilo/`. |
 | `aur/` | **ttf-kandilo** for the Arch User Repository. It installs the fonts from the font zip to `/usr/share/fonts/ttf-kandilo/`. |
-| `drafts/` | The Debian ITP and a message to the Debian Fonts Team. Not sent. |
+| `fedora/` | **kandilo-fonts** for Fedora, split as Fedora's rules want: one package per family (`kandilo-fonts`, `kandilo-mk-fonts`, `kandilo-sans-fonts`, `kandilo-sans-mk-fonts`) and `kandilo-fonts-all` for all four. It builds both families from the source release and installs each to `/usr/share/fonts/<package>/`. |
+| `drafts/` | The Debian ITP and RFS, both sent, and the Fedora review request and self-introduction, not sent. |
 
-Both packages drop the axis tags from the file names (`Kandilo[opsz,wght].ttf` becomes `Kandilo.ttf`) and install the two rules from `../fontconfig/`:
+All three packages drop the axis tags from the file names (`Kandilo[opsz,wght].ttf` becomes `Kandilo.ttf`) and install the two rules from `../fontconfig/`:
 
 - `56-kandilo.conf`, turned on: Kandilo as the serif for Macedonian text.
 - `56-kandilo-sans.conf`, turned off: Kandilo Sans as the sans-serif. With a Macedonian locale it also changes the desktop's own font, so users turn it on themselves (see `debian/README.Debian`).
+
+Fedora's package installs them as `55-kandilo-fonts.conf` and `55-kandilo-sans-fonts.conf`. Fedora's default serif and sans-serif rules are `56-google-noto-serif-vf.conf` and `56-google-noto-sans-vf.conf`, and a Macedonian preference that sorts after them never takes effect. It also gives each family Fedora's rule for its generic family, at 61, after Noto and the other common fonts. The MK editions only fall back to theirs and are not offered as a serif or sans-serif for text in general, because their italic forms are meant for Macedonian.
 
 ## The release files
 
@@ -40,6 +43,14 @@ The same day, in a Debian unstable container (forky/sid, arm64, under Colima), w
 
 Arch, checked on 20 Dec 2026 in a container from Arch's x86-64 image, under Colima's emulation (where pacman 7.1 needs `DisableSandbox`): `.SRCINFO` matches `makepkg --printsrcinfo`, makepkg builds the package, and namcap reports no errors or warnings, only notes such as the missing Contributor line. With `ttf-dejavu` installed, both `debian/tests` scripts pass on the installed package, with Arch's font path in `shaping`. Fontconfig's pacman hook links `56-kandilo.conf` into `/etc/fonts/conf.d`; `56-kandilo-sans.conf`, once linked by hand, gives Kandilo Sans for Macedonian sans-serif text; removing the package leaves no Kandilo file. Added when the sources moved to GitHub: `debian/upstream/metadata`, which passed lintian in the second Debian run, and the watch file's reading of the GitHub releases. uscan has not been run, but mentors' update check read the watch file and found 1.100 on GitHub.
 
+Fedora, checked on 20 Dec 2026 in a Fedora Rawhide container (Fedora 46, arm64, under Colima), with Fedora's own packages (rpm 6.1.1, fonts-rpm-macros 5.0.0, Python 3.15, fontmake 3.12.2, fontTools 4.69.1, ufo2ft 3.10.0):
+
+- spectool fetches the tarball from the GitHub release, byte-identical to `dist/`. `rpmbuild -ba` builds the source package and the five packages; the 178 tests pass in `%check`, and Fedora's checks there accept every fontconfig rule (xmllint) and AppStream file (appstream-util).
+- rpmlint 2.10.0 reports no errors. Its warnings: spelling, for the Cyrillic letters in the descriptions and the `.conf` of a file name, and no documentation in the metapackage, which is normal for one.
+- AppStream's stricter `appstreamcli validate` accepts all four AppStream files. It had flagged an empty `<font>`, which Fedora's generator writes for any variable font; the spec now removes it.
+- Installed with dnf next to Fedora's default Noto fonts, `fedora/check-installed.sh` passes all 19 checks: Kandilo is the serif for Macedonian text and nothing else changes, each family has its generic family, the MK editions are not offered for other text (the check fails once the rule Fedora's generator would write for them is added), and the italic forms are right in all six files. The sans rule, linked by hand, gives Kandilo Sans for Macedonian sans-serif text and nothing else. Removing the packages leaves no Kandilo file.
+- fedora-review 0.12.0, run as a reviewer would, in a second Rawhide container started with `--privileged` for mock: `fedora-review -n kandilo-fonts -m fedora-rawhide-aarch64 -o "--no-cleanup-after --no-clean --plugin-option=tmpfs:keep_mounted=True --isolation=simple --no-bootstrap-image"` from a folder with the spec and the source RPM, as a user in the mock group. mock builds the package with no network from the declared BuildRequires alone, the 178 tests pass, the five packages install, and the tarball matches the GitHub release; the eight fonts are byte-identical to the first container's. Its two [!] items are its own font tools: the fc-query check looks for a package named fc-query, and fontpackages-tools is no longer in Fedora. Its rpmlint section covers only kandilo-fonts-all, because it gets no file list for packages whose `%files` has only `-f`, as `%fontfiles` writes them; rpmlint on mock's four font packages gives no errors.
+
 ## Steps
 
 1. Done on 20 Dec 2026: the release [v1.100](https://github.com/dragansah/kandilo-fonts/releases/tag/v1.100) carries both files, which download byte-identical to `dist/`. For a new version, run `make_release.py`, tag the commit, and attach the two new files to a release of that tag.
@@ -61,9 +72,10 @@ Arch, checked on 20 Dec 2026 in a container from Arch's x86-64 image, under Coli
 4. Done on 20 Dec 2026: mentors.debian.net accepted 1.100-1 at 16:54 (https://mentors.debian.net/package/fonts-kandilo/), and its `.dsc` is the signed file byte for byte. Mentors' older lintian shows three warnings that unstable's tools don't: `debhelper-but-no-misc-depends` and the missing Priority (compat 14 and current policy handle both) and `missing-debian-watch-file-standard` (it doesn't know watch format 5, though its update check read the file). The RFS went out the same day as bug [#1158492](https://bugs.debian.org/1158492), in plain text, copied to debian-fonts. Next: wait for a sponsor; replies come to the uploader's inbox and the bug log. How the upload was made, for the next one: upload the source package to mentors.debian.net, then file the RFS. In the container, from the unpacked source: `dpkg-buildpackage -S -us -uc -d`. Sign the result on the Mac with `.venv/bin/python packaging/debsign.py dist/debian/fonts-kandilo_1.100-1_source.changes` (it does what debsign does; GnuPG asks for the passphrase once), upload with `dput mentors` from the container, then send `drafts/rfs.txt` from Gmail in plain text mode, with no signature. The RFS copies the Debian Fonts Team and asks them the two packaging questions.
 5. Mind the dates. New packages wait in Debian's NEW queue, often for weeks. Ubuntu 27.04 takes the package from Debian unstable if it is there by 25 Feb 2027. Debian 14 needs it in testing before the soft freeze on 15 Apr 2027.
 6. Arch: the package passed Arch's tools on 20 Dec 2026 (see above). The same day the AUR had paused new accounts (HTTP 503, after a wave of automated sign-ups, with no date given); Arch announces the reopening on aur-general and its news feed, and asks people not to script retries against the page. Until then, Arch users can build `aur/PKGBUILD` with makepkg. With an AUR account, clone `ssh://aur@aur.archlinux.org/ttf-kandilo.git`, copy in `aur/PKGBUILD` and `aur/.SRCINFO`, check them with `makepkg --printsrcinfo` and `namcap`, then commit and push.
-7. Once Debian has the package, ask for it in `task-macedonian-desktop` (a bug against tasksel) and in Ubuntu's language-selector, so Macedonian installs get Kandilo by default.
+7. Fedora: first the maintainer's accounts, a Red Hat Bugzilla account (bugzilla.redhat.com) and a Fedora account (accounts.fedoraproject.org) with the same email; on the Fedora account, agree to the Fedora Project Contributor Agreement (the Agreements tab) and add an SSH key. Then attach the source RPM to the release v1.100, where the review request's SRPM URL points; file `drafts/fedora-review-request.txt` in Bugzilla as a Package Review that blocks FE-NEEDSPONSOR, with the Fedora username in it; and send `drafts/fedora-devel-intro.txt` to the devel list with the bug's number. A reviewer checks the package with fedora-review, and a sponsor adds the maintainer to the packager group. If nobody answers, ask on the devel list or offer a review swap on Fedora Discussion. After approval: `fedpkg request-repo`, import the source RPM, `fedpkg build`. To check the package again after a change, in a Fedora Rawhide container: `rpmdev-setuptree`, copy `fedora/kandilo-fonts.spec` to `~/rpmbuild/SPECS` and the four `fedora/61-*` files to `~/rpmbuild/SOURCES`, then run `spectool -g -C SOURCES SPECS/kandilo-fonts.spec`, `dnf builddep -y SPECS/kandilo-fonts.spec`, `rpmbuild -ba SPECS/kandilo-fonts.spec` and `rpmlint SPECS/kandilo-fonts.spec SRPMS/*.src.rpm RPMS/noarch/*.rpm` from `~/rpmbuild`, install the packages with dnf together with `harfbuzz-devel`, and run `fedora/check-installed.sh`.
+8. Once Debian has the package, ask for it in `task-macedonian-desktop` (a bug against tasksel) and in Ubuntu's language-selector, so Macedonian installs get Kandilo by default.
 
 ## Choices still open
 
-- The address in `Uploaders:`, `Upstream-Contact:`, the changelog and the AUR `Maintainer` line, now dragan.sahpaski@sorsix.com.
+- The address in `Uploaders:`, `Upstream-Contact:`, both changelogs and the AUR `Maintainer` line, now dragan.sahpaski@sorsix.com.
 - Whether `56-kandilo-sans.conf` should be on by default.

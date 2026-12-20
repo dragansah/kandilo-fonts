@@ -1,0 +1,26 @@
+# Not sent. To devel@lists.fedoraproject.org, after subscribing to the list
+# at https://lists.fedoraproject.org/admin/lists/devel.lists.fedoraproject.org/
+# and filing the review request. Plain text, no signature. Replace
+# REVIEW_BUG with the Bugzilla number.
+
+Subject: Self Introduction: Dragan Shahpaski
+
+Hello,
+
+I am Dragan Shahpaski. I made Kandilo, a serif font made from
+Adobe's Source Serif 4, and Kandilo Sans, made from Source Sans 3. In text
+tagged as Macedonian, their italic г, д, п, т and ѓ take the shapes taught
+in Macedonian schools.
+
+I would like to maintain them in Fedora and have filed a review request:
+
+https://bugzilla.redhat.com/show_bug.cgi?id=REVIEW_BUG
+
+It is my first Fedora package, so I am looking for a sponsor. The package
+builds both families from source with fontmake. It is also waiting for a
+sponsor in Debian (https://bugs.debian.org/1158492).
+
+Sources: https://github.com/dragansah/kandilo-fonts
+
+Regards,
+Dragan Shahpaski

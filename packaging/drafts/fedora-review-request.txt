@@ -1,0 +1,53 @@
+# Not sent. File at https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&format=fedora-review
+# from the Bugzilla account with the same email as the Fedora account, and
+# add FE-NEEDSPONSOR to "Blocks". The SRPM URL works only once the source RPM
+# is attached to the GitHub release.
+
+Summary: Review Request: kandilo-fonts - Serif and sans-serif fonts with a Macedonian italic
+
+Spec URL: https://raw.githubusercontent.com/dragansah/kandilo-fonts/main/packaging/fedora/kandilo-fonts.spec
+SRPM URL: https://github.com/dragansah/kandilo-fonts/releases/download/v1.100/kandilo-fonts-1.100-1.fc46.src.rpm
+
+Description:
+Kandilo is a serif font made from Adobe's Source Serif 4, and Kandilo Sans a
+sans-serif font made from Adobe's Source Sans 3. In text tagged as Macedonian,
+their italic г, д, п, т and ѓ take the shapes taught in Macedonian schools,
+and б keeps its usual shape. Both families are variable fonts with weights
+from 200 to 900; Kandilo also has optical sizes from 8 to 60.
+
+Fedora Account System Username: FAS_USERNAME
+
+This is my first Fedora package, so I need a sponsor. I am the upstream
+author.
+
+The spec follows the fonts-2-multi template: one package for each family
+(Kandilo, Kandilo MK, Kandilo Sans, Kandilo Sans MK) and kandilo-fonts-all.
+It builds both families from source with fontmake, from the Adobe sources
+that the upstream release carries, and runs the 178 upstream tests in
+%check. Kandilo and Kandilo Sans get gen-fontconf rules for their generic
+families, at 61. The MK editions use the Macedonian italic forms with no
+language tag, so their hand-written rules only fall back to serif or
+sans-serif and do not offer them for text in general.
+
+kandilo-fonts also installs 55-kandilo-fonts.conf, which makes Kandilo the
+preferred serif for lang=mk; it sorts before 56-google-noto-serif-vf.conf.
+kandilo-sans-fonts ships the same rule for the sans-serif in conf.avail,
+turned off, since with a Macedonian locale it can also change the desktop
+font. Is a language rule in the font package fine, or should the Macedonian
+default go through default-fonts and langpacks instead?
+
+Checked before filing, on Rawhide (aarch64):
+- fedora-review 0.12.0 in mock: builds with no network and installs, the
+  tarball matches upstream, and the 178 tests pass in %check. Its two [!]
+  items are its font tools: the fc-query check looks for a package named
+  fc-query, and fontpackages-tools is no longer in Fedora. Its rpmlint
+  section covers only kandilo-fonts-all, because it gets no file list for
+  subpackages whose %files has only -f, as %fontfiles writes them.
+- rpmlint on all six RPMs: no errors; the warnings are spelling ones for
+  the Cyrillic letters in the descriptions and no-documentation for the
+  metapackage.
+- Installed next to Noto, Kandilo is the serif for lang=mk and nothing else
+  changes: packaging/fedora/check-installed.sh in the upstream repository.
+
+The package is also waiting for a sponsor in Debian (ITP #1158488,
+RFS #1158492).
