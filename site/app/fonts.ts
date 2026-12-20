@@ -12,3 +12,17 @@ export const kandilo = localFont({
   fallback: ['Georgia', 'Times New Roman', 'serif'],
   adjustFontFallback: 'Times New Roman',
 });
+
+// Kandilo Sans, for its own section and the tester's family switch: variable weight 200-900.
+// Not preloaded: nothing above the fold is set in it.
+export const kandiloSans = localFont({
+  src: [
+    { path: './fonts/KandiloSans-Roman.woff2', weight: '200 900', style: 'normal' },
+    { path: './fonts/KandiloSans-Italic.woff2', weight: '200 900', style: 'italic' },
+  ],
+  variable: '--font-kandilo-sans',
+  display: 'swap',
+  preload: false,
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
+  adjustFontFallback: 'Arial',
+});

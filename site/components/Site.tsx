@@ -1,3 +1,4 @@
+import { PAIRING } from '@/content/shared';
 import type { Dict } from '@/content/types';
 import { RELEASE, SOURCE_URL } from '@/lib/site';
 import { PageTransition } from './PageTransition';
@@ -19,6 +20,17 @@ const WEIGHTS = [
   { name: 'ExtraLight', value: 200 },
   { name: 'Light', value: 300 },
   { name: 'Regular', value: 400 },
+  { name: 'Semibold', value: 600 },
+  { name: 'Bold', value: 700 },
+  { name: 'Black', value: 900 },
+];
+
+// The named weights of Kandilo Sans, as Source Sans 3 has them.
+const SANS_WEIGHTS = [
+  { name: 'ExtraLight', value: 200 },
+  { name: 'Light', value: 300 },
+  { name: 'Regular', value: 400 },
+  { name: 'Medium', value: 500 },
   { name: 'Semibold', value: 600 },
   { name: 'Bold', value: 700 },
   { name: 'Black', value: 900 },
@@ -48,6 +60,7 @@ export function Site({ t }: { t: Dict }) {
         <Forms t={t} />
         <Try t={t} />
         <Family t={t} />
+        <Sans t={t} />
         <Use t={t} />
         <Name t={t} />
         <Download t={t} />
@@ -71,6 +84,7 @@ function Header({ t }: { t: Dict }) {
           <a href="#forms">{t.nav.forms}</a>
           <a href="#try">{t.nav.try}</a>
           <a href="#family">{t.nav.family}</a>
+          <a href="#sans">{t.nav.sans}</a>
           <a href="#use">{t.nav.use}</a>
         </nav>
         <div className="site-header__end">
@@ -233,6 +247,57 @@ function Family({ t }: { t: Dict }) {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+// Kandilo Sans: the same Macedonian italic in the sans-serif, its weights, and a heading over text in Kandilo.
+function Sans({ t }: { t: Dict }) {
+  const s = t.sans;
+  return (
+    <section className="section section--parchment sans-section" id="sans">
+      <div className="wrap">
+        <Head eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
+        <div className="compare rows is-sans">
+          {STYLES.map((st) => (
+            <div className={`compare__row ${st.italic ? 'is-italic' : 'is-upright'}`} key={st.key}>
+              <p className="compare__label">{t.tester[st.key]}</p>
+              <p className="compare__letters" lang="mk">
+                {t.forms.letters}
+              </p>
+              <p className="compare__words" lang="mk">
+                {t.forms.words}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="subhead">
+          <h3>{s.weightsTitle}</h3>
+        </div>
+        <div className="specimen rows is-sans">
+          {SANS_WEIGHTS.map((w) => (
+            <div className="specimen__row" key={w.value}>
+              <p className="row-label">
+                {w.name} <span className="num">{w.value}</span>
+              </p>
+              <p className="weights__sample" lang="mk" style={{ fontWeight: w.value }}>
+                {t.family.weightSample} <i>{t.family.weightSample}</i>
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="subhead">
+          <h3>{s.pairTitle}</h3>
+          <p className="intro">{s.pairIntro}</p>
+        </div>
+        <div className="pairing" lang="mk">
+          <p className="pairing__heading">{PAIRING.heading}</p>
+          <p className="pairing__dek">{PAIRING.dek}</p>
+          <p className="pairing__text">{PAIRING.text}</p>
+        </div>
       </div>
     </section>
   );

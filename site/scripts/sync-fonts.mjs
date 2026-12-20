@@ -4,6 +4,7 @@
 // folder alone.
 //
 //   app/fonts/Kandilo-Roman.woff2, Kandilo-Italic.woff2   the web fonts the site itself is set in
+//   app/fonts/KandiloSans-Roman.woff2, -Italic.woff2       Kandilo Sans, for its section and the tester
 //   public/downloads/kandilo-fonts-<version>.zip           the release zip from ../dist, byte for byte
 //   public/downloads/OFL.txt                               the licence, to read online
 //   content/release.json                                   version, zip size and author, for the page
@@ -31,8 +32,13 @@ const author = setting('designer');
 const authorUrl = setting('designer_url');
 
 const woff2 = [`${ps}[opsz,wght].woff2`, `${ps}-Italic[opsz,wght].woff2`];
-for (const f of [...woff2.map((f) => `webfonts/${f}`), 'OFL.txt']) {
-  if (!fs.existsSync(path.join(fonts, f))) throw new Error(`missing ${f}: build the fonts first (scripts/build.py)`);
+// The [sans] table runs to the next line that opens a table; its comments may name other tables.
+const sansTable = toml.split(/^\[sans\]\s*$/m)[1]?.split(/^\[/m)[0] ?? '';
+const sansPs = sansTable.match(/^ps_name\s*=\s*"([^"]+)"/m)?.[1];
+if (!sansPs) throw new Error('font.toml has no ps_name in [sans]');
+const sansWoff2 = [`${sansPs}[wght].woff2`, `${sansPs}-Italic[wght].woff2`];
+for (const f of [...woff2, ...sansWoff2].map((f) => `webfonts/${f}`).concat('OFL.txt')) {
+  if (!fs.existsSync(path.join(fonts, f))) throw new Error(`missing ${f}: build the fonts first (scripts/build.py, scripts/build_sans.py)`);
 }
 
 // A zip made before the last font build would ship the old fonts.
@@ -47,6 +53,8 @@ if (newest > fs.statSync(zip).mtimeMs) throw new Error(`dist/${zipName} is older
 fs.mkdirSync(path.join(site, 'app', 'fonts'), { recursive: true });
 fs.copyFileSync(path.join(fonts, 'webfonts', woff2[0]), path.join(site, 'app', 'fonts', 'Kandilo-Roman.woff2'));
 fs.copyFileSync(path.join(fonts, 'webfonts', woff2[1]), path.join(site, 'app', 'fonts', 'Kandilo-Italic.woff2'));
+fs.copyFileSync(path.join(fonts, 'webfonts', sansWoff2[0]), path.join(site, 'app', 'fonts', 'KandiloSans-Roman.woff2'));
+fs.copyFileSync(path.join(fonts, 'webfonts', sansWoff2[1]), path.join(site, 'app', 'fonts', 'KandiloSans-Italic.woff2'));
 
 const downloads = path.join(site, 'public', 'downloads');
 fs.rmSync(downloads, { recursive: true, force: true });

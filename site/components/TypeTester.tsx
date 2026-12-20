@@ -3,11 +3,12 @@
 import { useState, type CSSProperties } from 'react';
 import type { Dict } from '@/content/types';
 
-// Live Macedonian text in Kandilo: size, weight, optical size, roman or italic.
+// Live Macedonian text in Kandilo or Kandilo Sans: size, weight, optical size (Kandilo only), roman or italic.
 
 const clampOpsz = (px: number) => Math.round(Math.min(60, Math.max(8, px)));
 
 export function TypeTester({ t }: { t: Dict['tester'] }) {
+  const [sans, setSans] = useState(false);
   const [size, setSize] = useState(56);
   const [weight, setWeight] = useState(400);
   const [autoOpsz, setAutoOpsz] = useState(true);
@@ -16,16 +17,29 @@ export function TypeTester({ t }: { t: Dict['tester'] }) {
   const [round, setRound] = useState(0); // a new key puts the sample text back
 
   const style: CSSProperties = {
+    fontFamily: sans ? 'var(--sans)' : undefined,
     fontSize: `${size}px`,
     fontWeight: weight,
     fontStyle: italic ? 'italic' : 'normal',
     fontOpticalSizing: autoOpsz ? 'auto' : 'none',
-    fontVariationSettings: autoOpsz ? 'normal' : `"opsz" ${opsz}`,
+    fontVariationSettings: autoOpsz || sans ? 'normal' : `"opsz" ${opsz}`,
   };
 
   return (
     <div className="tester">
       <div className="tester__controls">
+        <div className="ctl ctl--family">
+          <span className="ctl__label">{t.family}</span>
+          <div className="seg" role="group" aria-label={t.family}>
+            <button type="button" aria-pressed={!sans} onClick={() => setSans(false)}>
+              {t.serifName}
+            </button>
+            <button type="button" aria-pressed={sans} onClick={() => setSans(true)} className="seg__sans">
+              {t.sansName}
+            </button>
+          </div>
+        </div>
+
         <label className="ctl">
           <span className="ctl__label">
             {t.size} <output className="num">{size} px</output>
@@ -40,10 +54,11 @@ export function TypeTester({ t }: { t: Dict['tester'] }) {
           <input type="range" min={200} max={900} value={weight} onChange={(e) => setWeight(Number(e.target.value))} />
         </label>
 
-        <div className="ctl">
+        {/* Kandilo Sans has no optical size, so the control rests while it is chosen. */}
+        <div className={sans ? 'ctl is-off' : 'ctl'}>
           <span className="ctl__label">
             {t.opsz}{' '}
-            <output className="num">{autoOpsz ? clampOpsz(size) : opsz}</output>
+            {!sans && <output className="num">{autoOpsz ? clampOpsz(size) : opsz}</output>}
           </span>
           <div className="ctl__row">
             <input
@@ -51,7 +66,7 @@ export function TypeTester({ t }: { t: Dict['tester'] }) {
               min={8}
               max={60}
               value={autoOpsz ? clampOpsz(size) : opsz}
-              disabled={autoOpsz}
+              disabled={autoOpsz || sans}
               aria-label={t.opsz}
               onChange={(e) => setOpsz(Number(e.target.value))}
             />
@@ -59,6 +74,7 @@ export function TypeTester({ t }: { t: Dict['tester'] }) {
               <input
                 type="checkbox"
                 checked={autoOpsz}
+                disabled={sans}
                 onChange={(e) => {
                   setAutoOpsz(e.target.checked);
                   if (!e.target.checked) setOpsz(clampOpsz(size));

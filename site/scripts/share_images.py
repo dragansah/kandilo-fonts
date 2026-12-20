@@ -28,8 +28,8 @@ FLAME = (242, 169, 59)
 FLAME_SOFT = (255, 216, 138)
 
 TEXT = {
-    "mk": ("Серифен фонт со вистински македонски курзив", "слободен фонт · sil open font license"),
-    "en": ("A serif typeface with a true Macedonian italic", "free under the sil open font license"),
+    "mk": ("Серифен и безсерифен фонт со македонски курзив", "слободни фонтови · sil open font license"),
+    "en": ("Serif and sans-serif typefaces with a Macedonian italic", "free under the sil open font license"),
 }
 
 
@@ -71,6 +71,7 @@ def card(lang: str) -> None:
     img.alpha_composite(word, ((W - word.width) // 2, 112))
 
     sub = hb(ROMAN, subtitle, 40, 400, "D8C8AC")
+    assert sub.width <= W - 120, f"subtitle {sub.width} px wide, more than the card allows"
     img.alpha_composite(sub, ((W - sub.width) // 2, 438))
 
     foot = hb(ROMAN, footer, 26, 600, "F2A93B", features="smcp,c2sc")

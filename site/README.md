@@ -27,6 +27,8 @@ The version number, file names, zip, author and LinkedIn address all come from `
 
 Since 20 Dec 2026 the download is the release zip from `../dist`, byte for byte the file on the GitHub release: both families, the MK editions, the web fonts and the fontconfig rules. `npm run fonts` stops if that zip is missing or older than the fonts. The old address, `/downloads/Kandilo-1.100.zip`, redirects to it. The page links the sources at https://github.com/dragansah/kandilo-fonts (`SOURCE_URL` in `lib/site.ts`), in the download section and the footer.
 
+Kandilo Sans has its own section on the page (`#sans`, in the menu): the same Macedonian italic in the sans-serif, its seven named weights, and a heading in Kandilo Sans over text in Kandilo. The tester switches between the two families; the optical size control rests while Kandilo Sans is chosen, since it has no optical size. `npm run fonts` copies its web fonts to `app/fonts/KandiloSans-Roman.woff2` and `KandiloSans-Italic.woff2`. They load only where the page uses them and are not preloaded, so the top of the page loads as before (20 Dec 2026).
+
 ## Deploy to Vercel
 
 From this folder:

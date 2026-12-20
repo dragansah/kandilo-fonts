@@ -20,6 +20,13 @@ export const charset = (labels: {
   { label: labels.punctuation, text: '„ “ ‚ ‘ « » ‹ › ( ) [ ] ! ? … – § № € & *', lang: 'mk' },
 ];
 
+// The heading-and-text specimen for Kandilo Sans: the heading and its line in Kandilo Sans, the text in Kandilo.
+export const PAIRING = {
+  heading: 'Патот до манастирот',
+  dek: 'Меѓу градовите и селата, патот води до манастирот.',
+  text: 'Пред иконата тивко гори кандилото. Монахот ја отвора старата книга и чита на глас, полека, ред по ред.',
+};
+
 export const WEB_SNIPPET = `<html lang="mk">
 
 @font-face {

@@ -13,7 +13,7 @@ export type Dict = {
   brand: string;
   meta: { title: string; description: string; ogAlt: string };
   skip: string;
-  nav: { label: string; forms: string; try: string; family: string; use: string; download: string };
+  nav: { label: string; forms: string; try: string; family: string; sans: string; use: string; download: string };
   switchLang: { href: string; label: string; name: string; lang: Lang };
   hero: { kicker: string; lead: string; download: string; try: string; facts: string[] };
   forms: { eyebrow: string; title: string; intro: string[]; letters: string; words: string; cards: Card[] };
@@ -29,6 +29,9 @@ export type Dict = {
     style: string;
     upright: string;
     italic: string;
+    family: string;
+    serifName: string;
+    sansName: string;
     reset: string;
     area: string;
   };
@@ -43,6 +46,7 @@ export type Dict = {
     charsetTitle: string;
     charset: CharsetRow[];
   };
+  sans: { eyebrow: string; title: string; intro: string[]; weightsTitle: string; pairTitle: string; pairIntro: string };
   use: { eyebrow: string; title: string; items: UseItem[] };
   name: { eyebrow: string; title: string; definition: string; story: string[] };
   download: {
