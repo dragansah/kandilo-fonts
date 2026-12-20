@@ -1,0 +1,62 @@
+To: submit@bugs.debian.org
+Subject: RFS: fonts-kandilo/1.100-1 [ITP] -- serif and sans-serif fonts with a Macedonian italic
+
+Package: sponsorship-requests
+Severity: wishlist
+X-Debbugs-Cc: debian-fonts@lists.debian.org
+
+Dear mentors,
+
+I am looking for a sponsor for my package "fonts-kandilo":
+
+ * Package name     : fonts-kandilo
+   Version          : 1.100-1
+   Upstream contact : Dragan Shahpaski <dragan.sahpaski@sorsix.com>
+ * URL              : https://www.kandilo.mk
+ * License          : OFL-1.1
+ * Vcs              : https://github.com/dragansah/kandilo-fonts
+   Section          : fonts
+
+The source builds the following binary packages:
+
+  fonts-kandilo - serif and sans-serif fonts with a Macedonian italic
+
+To access further information about this package, please visit the
+following URL:
+
+  https://mentors.debian.net/package/fonts-kandilo/
+
+Alternatively, you can download the package with 'dget' using this
+command:
+
+  dget -x https://mentors.debian.net/debian/pool/main/f/fonts-kandilo/fonts-kandilo_1.100-1.dsc
+
+Changes for the initial release:
+
+ fonts-kandilo (1.100-1) unstable; urgency=medium
+ .
+   * Initial release. (Closes: #1158488)
+
+I am the upstream author. The package builds both families with
+fontmake from the Adobe sources that the upstream release carries, so
+the build needs no network, and runs the 178 upstream tests at build
+time, plus two autopkgtests (hb-shape and fc-match). It installs
+56-kandilo.conf, which makes Kandilo the preferred serif for lang=mk,
+and ships 56-kandilo-sans.conf for the sans-serif, turned off, since
+with a Macedonian locale it would also change the desktop font.
+
+For the Debian Fonts Team, in Cc, two questions where your view would
+help:
+
+1. Is a fontconfig rule for one language fine in a font package, or
+   would you rather leave it for users to turn on?
+
+2. The upstream tarball carries Adobe's UFO sources, about 33,500 files
+   and 4 MB compressed. Is one tarball fine, or would you prefer the
+   Adobe sources as separate component tarballs?
+
+I would be glad to maintain the package within the team.
+
+Regards,
+-- 
+  Dragan Shahpaski

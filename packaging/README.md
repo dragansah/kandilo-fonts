@@ -57,8 +57,8 @@ Not checked: `makepkg` and `namcap` on Arch. Added after the container run, when
    autopkgtest -B ../fonts-kandilo_1.100-1_all.deb . -- null
    ```
 
-3. Send the ITP (`drafts/itp.txt`) and put its bug number in `debian/changelog`, in place of `#XXXXXX`.
-4. Write to the Debian Fonts Team (`drafts/debian-fonts.txt`). The usual route to a sponsor is to upload the source package to mentors.debian.net and file an RFS bug against `sponsorship-requests`.
+3. Done on 20 Dec 2026: the ITP is bug [#1158488](https://bugs.debian.org/1158488), and `debian/changelog` closes it.
+4. Upload the source package to mentors.debian.net, then file the RFS. In the container, from the unpacked source: `dpkg-buildpackage -S -us -uc -d`. Sign the result on the Mac with `.venv/bin/python packaging/debsign.py dist/debian/fonts-kandilo_1.100-1_source.changes` (it does what debsign does; GnuPG asks for the passphrase once), upload with `dput mentors` from the container, then send `drafts/rfs.txt` from Gmail in plain text mode, with no signature. The RFS copies the Debian Fonts Team and asks them the two packaging questions.
 5. Mind the dates. New packages wait in Debian's NEW queue, often for weeks. Ubuntu 27.04 takes the package from Debian unstable if it is there by 25 Feb 2027. Debian 14 needs it in testing before the soft freeze on 15 Apr 2027.
 6. Arch: with an AUR account, clone `ssh://aur@aur.archlinux.org/ttf-kandilo.git`, copy in `aur/PKGBUILD` and `aur/.SRCINFO`, check them with `makepkg --printsrcinfo` and `namcap`, then commit and push.
 7. Once Debian has the package, ask for it in `task-macedonian-desktop` (a bug against tasksel) and in Ubuntu's language-selector, so Macedonian installs get Kandilo by default.

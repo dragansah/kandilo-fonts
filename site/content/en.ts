@@ -115,9 +115,6 @@ export const en: Dict = {
     title: 'Why Kandilo',
     definition:
       'A kandilo (кандило) is a small oil lamp with a floating wick. It burns before the icon at home, in church and on graves.',
-    story: [
-      'The typeface began on 11 December 2026 as a fix of Source Serif 4 for the magazine Премин, with the Macedonian б and ѓ. Kandilo is the next step: the whole Macedonian italic, built from Adobe’s source files.',
-    ],
   },
   download: {
     eyebrow: 'Download',

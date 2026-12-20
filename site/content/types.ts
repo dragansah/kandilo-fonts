@@ -48,7 +48,7 @@ export type Dict = {
   };
   sans: { eyebrow: string; title: string; intro: string[]; weightsTitle: string; pairTitle: string; pairIntro: string };
   use: { eyebrow: string; title: string; items: UseItem[] };
-  name: { eyebrow: string; title: string; definition: string; story: string[] };
+  name: { eyebrow: string; title: string; definition: string };
   download: {
     eyebrow: string;
     title: string;

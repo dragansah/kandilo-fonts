@@ -338,11 +338,6 @@ function Name({ t }: { t: Dict }) {
         <div>
           <Head eyebrow={t.name.eyebrow} title={t.name.title} />
           <p className="name__definition">{rich(t.name.definition)}</p>
-          {t.name.story.map((p) => (
-            <p className="body" key={p}>
-              {rich(p)}
-            </p>
-          ))}
         </div>
       </div>
     </section>
