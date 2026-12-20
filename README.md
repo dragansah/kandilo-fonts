@@ -141,7 +141,6 @@ Against unpatched builds of Adobe's fonts they fail: those give the δ-form б u
 
 ## Still open
 
-- **Reserving the name.** The OFL allows reserving "Kandilo" next to our copyright line. Then website subsets need written permission from the copyright holders, and Google Fonts will not list the families.
 - **A Cyrillic family name.** "Кандило" can be stored in the fonts beside the Latin name. Few apps show it.
 - **г.** The straight body (ī) is built. Dzurovski's curved body needs new drawing in a font editor.
 - **ѓ and italic б.** The defaults follow the research's safer choices. Both are one setting.
@@ -154,3 +153,5 @@ Against unpatched builds of Adobe's fonts they fail: those give the δ-form б u
 SIL Open Font License 1.1, the standard text unchanged, in [OFL.txt](OFL.txt). Copyright: Dragan Shahpaski for the Macedonian forms, then Adobe for Source Serif 4 and Source Sans 3. His line comes first, in OFL.txt and in the fonts.
 
 The OFL is not a choice here: Adobe's fonts are under it, and anything derived from them must stay under it. Adobe reserves the font name "Source", so no version of these families may use it.
+
+The name "Kandilo" is not reserved (Dragan, 20 Dec 2026). Web font services may subset the fonts, and Google Fonts could list them. Anyone may also publish a changed copy under the same name, as long as it keeps the copyright lines and the OFL and doesn't use his name to promote it. Reserving the name later would cover only the releases from then on.
