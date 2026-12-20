@@ -1,5 +1,5 @@
 import type { Dict } from '@/content/types';
-import { RELEASE } from '@/lib/site';
+import { RELEASE, SOURCE_URL } from '@/lib/site';
 import { PageTransition } from './PageTransition';
 import { rich } from './rich';
 import { ScrollReveal } from './ScrollReveal';
@@ -310,9 +310,18 @@ function Download({ t }: { t: Dict }) {
                   <li key={c}>{c}</li>
                 ))}
               </ul>
-              <a className="text-link" href={RELEASE.ofl}>
-                {d.license}
-              </a>
+              <ul>
+                <li>
+                  <a className="text-link" href={RELEASE.ofl}>
+                    {d.license}
+                  </a>
+                </li>
+                <li>
+                  <a className="text-link" href={SOURCE_URL}>
+                    {d.source}
+                  </a>
+                </li>
+              </ul>
             </div>
             <div>
               <h3>{d.creditsTitle}</h3>
@@ -347,6 +356,7 @@ function Footer({ t }: { t: Dict }) {
         <p>
           {t.footer.version} <span className="num">{RELEASE.version}</span> · {t.footer.license}
         </p>
+        <a href={SOURCE_URL}>GitHub</a>
         <p>
           © 2026 <AuthorLink t={t} />
         </p>

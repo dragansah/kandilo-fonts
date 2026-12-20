@@ -53,6 +53,7 @@ export type Dict = {
     contentsTitle: string;
     contents: string[];
     license: string;
+    source: string;
     creditsTitle: string;
     credits: string[];
     trademark: string;

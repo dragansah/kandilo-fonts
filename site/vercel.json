@@ -1,5 +1,8 @@
 {
   "framework": "nextjs",
+  "redirects": [
+    { "source": "/downloads/Kandilo-1.100.zip", "destination": "/downloads/kandilo-fonts-1.100.zip", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

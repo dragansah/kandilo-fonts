@@ -9,8 +9,11 @@ export const SITE_URL =
 // false keeps search engines out: every page is noindex and robots.txt is closed. Set to true to open the site.
 export const LIVE = false;
 
-// Written by scripts/sync-fonts.mjs from font.toml and the zip it builds. The author and the
-// LinkedIn address come from designer and designer_url in font.toml.
+// The sources, the release files and the Linux packaging.
+export const SOURCE_URL = 'https://github.com/dragansah/kandilo-fonts';
+
+// Written by scripts/sync-fonts.mjs from font.toml and the release zip it copies. The author and
+// the LinkedIn address come from designer and designer_url in font.toml.
 export const RELEASE: {
   version: string;
   zip: string;

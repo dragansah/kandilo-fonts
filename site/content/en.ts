@@ -86,8 +86,8 @@ export const en: Dict = {
       {
         title: 'InDesign, Figma, Word',
         text: [
-          'These apps cannot tag text as Macedonian. Install the Kandilo MK edition: its Macedonian forms are the default.',
-          'In regular Kandilo, stylistic set 4 switches on the same forms.',
+          'These apps cannot tag text as Macedonian. Install the Kandilo MK and Kandilo Sans MK editions: their Macedonian forms are the default.',
+          'In regular Kandilo, stylistic set 4 switches on the same forms, and in Kandilo Sans stylistic set 11.',
         ],
       },
       {
@@ -109,14 +109,22 @@ export const en: Dict = {
     eyebrow: 'Download',
     title: 'Free for everyone',
     text: [
-      'Kandilo is licensed under the SIL Open Font License 1.1. Use it in print, on the web and in apps, including commercial work. Embed it and modify it. Modified versions stay under the same licence.',
+      'The package also holds Kandilo Sans, the sans-serif companion to Kandilo, for headings, with the same Macedonian italic.',
+      'Both are licensed under the SIL Open Font License 1.1. Use them in print, on the web and in apps, including commercial work. Embed them and modify them. Modified versions stay under the same licence.',
     ],
     button: 'Download Kandilo {version}',
     contentsTitle: 'In the package',
-    contents: ['Kandilo, roman and italic: variable TTF', 'Kandilo MK, for InDesign, Figma and Word', 'Web fonts, WOFF2', 'The licence, OFL.txt'],
+    contents: [
+      'Kandilo and Kandilo Sans, roman and italic: variable TTF',
+      'Kandilo MK and Kandilo Sans MK, for InDesign, Figma and Word',
+      'Web fonts, WOFF2',
+      'fontconfig rules, for Linux',
+      'The licence, OFL.txt',
+    ],
     license: 'Read the licence',
+    source: 'Source code on GitHub',
     creditsTitle: 'Credits',
-    credits: ['Source Serif 4: Frank Grießhammer for Adobe, 2014 to 2023.'],
+    credits: ['Source Serif 4: Frank Grießhammer for Adobe, 2014 to 2023.', 'Source Sans 3: Paul D. Hunt for Adobe, 2010 to 2024.'],
     trademark: 'Source is a trademark of Adobe in the United States and/or other countries.',
   },
   author: { name: 'Dragan Shahpaski', credit: 'Author', profile: 'LinkedIn profile' },

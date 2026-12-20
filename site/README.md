@@ -2,7 +2,7 @@
 
 The specimen and download page for Kandilo, in Macedonian at `/` and English at `/en/`. Next.js 16, exported as static files, for Vercel.
 
-Macedonian only (Dragan, 18 Dec 2026): the page names and shows no other language, and the italic is compared only with the Macedonian roman. The same goes for the README in the download zip, written in `scripts/sync-fonts.mjs`.
+Macedonian only (Dragan, 18 Dec 2026): the page names and shows no other language, and the italic is compared only with the Macedonian roman. The same goes for the README in the download zip, written in `../scripts/make_release.py`.
 
 ## Run it
 
@@ -16,14 +16,16 @@ npm run build    # the static site, in out/
 
 ## After a font rebuild
 
-Rebuild the fonts in `kandilo/` first (`.venv/bin/python scripts/build.py`), then here:
+Rebuild the fonts in `kandilo/` first (`scripts/build.py`, `scripts/build_sans.py`), then the release files (`scripts/make_release.py`), then here:
 
 ```bash
-npm run fonts    # web fonts into app/fonts, the download zip, content/release.json
+npm run fonts    # web fonts into app/fonts, the release zip into public/downloads, content/release.json
 npm run images   # share cards and the touch icon (needs hb-view and rsvg-convert)
 ```
 
 The version number, file names, zip, author and LinkedIn address all come from `../font.toml`, so a new version updates the page without editing it. Only the Cyrillic spelling of the author's name, Драган Шахпаски, is written in `content/mk.ts` and in the zip's README text.
+
+Since 20 Dec 2026 the download is the release zip from `../dist`, byte for byte the file on the GitHub release: both families, the MK editions, the web fonts and the fontconfig rules. `npm run fonts` stops if that zip is missing or older than the fonts. The old address, `/downloads/Kandilo-1.100.zip`, redirects to it. The page links the sources at https://github.com/dragansah/kandilo-fonts (`SOURCE_URL` in `lib/site.ts`), in the download section and the footer.
 
 ## Deploy to Vercel
 
@@ -54,7 +56,7 @@ Canonical links, the sitemap and the share cards use https://www.kandilo.mk, set
 - `content/mk.ts`, `content/en.ts`: all the text. `_word_` sets a word in the Macedonian italic.
 - `components/Site.tsx`: the page. `components/TypeTester.tsx`: the tester.
 - `app/globals.css`: all the styles.
-- `vercel.json`: security headers, which a static export can't send itself.
+- `vercel.json`: security headers, which a static export can't send itself, and the redirect from the old zip address.
 - `scripts/sync-fonts.mjs` and `scripts/share_images.py`: the two generators above.
 
 ## Fonts

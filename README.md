@@ -115,7 +115,7 @@ scripts/fetch_upstream.sh
 .venv/bin/python scripts/make_release.py
 ```
 
-`make_release.py` writes the two release files to `dist/` (git-ignored): `kandilo-1.100.tar.xz`, the sources with Adobe's at the pinned commits, which build with no network, and `kandilo-fonts-1.100.zip`, the fonts with the fontconfig rules. Both are byte-identical on every run. The Linux packages are built from them.
+`make_release.py` writes the two release files to `dist/` (git-ignored): `kandilo-1.100.tar.xz`, the sources with Adobe's at the pinned commits, which build with no network, and `kandilo-fonts-1.100.zip`, the fonts with the fontconfig rules. Both are byte-identical on every run. The Linux packages are built from them, and the website's download is the same zip (`npm run fonts` in `site/`).
 
 ## Settings
 
