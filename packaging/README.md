@@ -7,7 +7,7 @@ Packages of Kandilo and Kandilo Sans for Debian, Arch and Fedora, prepared on 20
 | `debian/` | **fonts-kandilo** for Debian, and from Debian for Ubuntu. It builds both families from the source release and installs them to `/usr/share/fonts/truetype/kandilo/`. |
 | `aur/` | **ttf-kandilo** for the Arch User Repository. It installs the fonts from the font zip to `/usr/share/fonts/ttf-kandilo/`. |
 | `fedora/` | **kandilo-fonts** for Fedora, split as Fedora's rules want: one package per family (`kandilo-fonts`, `kandilo-mk-fonts`, `kandilo-sans-fonts`, `kandilo-sans-mk-fonts`) and `kandilo-fonts-all` for all four. It builds both families from the source release and installs each to `/usr/share/fonts/<package>/`. |
-| `drafts/` | The Debian ITP and RFS, the Fedora review request and the Fedora self-introduction, all sent. |
+| `drafts/` | The Debian ITP and RFS, the Fedora review request and the Fedora self-introduction, all sent, and `rfs-update.txt`, a note to the RFS bug about the second upload, not sent yet. |
 
 All three packages drop the axis tags from the file names (`Kandilo[opsz,wght].ttf` becomes `Kandilo.ttf`) and install the two rules from `../fontconfig/`:
 

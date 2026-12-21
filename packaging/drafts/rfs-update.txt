@@ -1,0 +1,34 @@
+# Not sent. Send from Gmail (dragan.sahpaski@sorsix.com) in Plain text mode,
+# with no signature. Mail to the bug goes to its log and to the
+# sponsorship-requests list; the Cc keeps the Debian Fonts Team informed.
+To: 1158492@bugs.debian.org
+Cc: debian-fonts@lists.debian.org
+Subject: Re: Bug#1158492: RFS: fonts-kandilo/1.100-1 [ITP] -- serif and sans-serif fonts with a Macedonian italic
+
+Hello,
+
+I uploaded a new revision of fonts-kandilo 1.100-1 to
+mentors.debian.net. The upstream tarball is the same. Only the
+packaging changed, so that the older lintian on mentors has nothing to
+warn about:
+
+ * debian/control: Priority: optional in the source stanza, and
+   Depends: ${misc:Depends} for the binary package
+ * debian/watch: version 4 instead of 5, which mentors' lintian could
+   not read; uscan still finds 1.100
+ * debian/changelog: the date only
+
+The mentors page now shows only pedantic and experimental tags, and the
+dget command from the RFS still works:
+
+  dget -x https://mentors.debian.net/debian/pool/main/f/fonts-kandilo/fonts-kandilo_1.100-1.dsc
+
+With lintian 2.144.0 from unstable the package is still clean at the
+default level. With -I and --pedantic it notes two things these changes
+cause: redundant-priority-optional-field and
+older-debian-watch-file-standard. If you would rather have watch
+version 5 and no Priority field, I will switch them back.
+
+Regards,
+-- 
+  Dragan Shahpaski
