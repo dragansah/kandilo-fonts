@@ -1,5 +1,6 @@
 Source: fonts-kandilo
 Section: fonts
+Priority: optional
 Maintainer: Debian Fonts Task Force <debian-fonts@lists.debian.org>
 Uploaders: Dragan Shahpaski <dragan.sahpaski@sorsix.com>
 Build-Depends: debhelper-compat (= 14),
@@ -15,6 +16,7 @@ Homepage: https://www.kandilo.mk
 Package: fonts-kandilo
 Architecture: all
 Multi-Arch: foreign
+Depends: ${misc:Depends},
 Description: serif and sans-serif fonts with a Macedonian italic
  Kandilo is a serif font made from Adobe's Source Serif 4, and Kandilo Sans
  a sans-serif font made from Adobe's Source Sans 3. In text tagged as
