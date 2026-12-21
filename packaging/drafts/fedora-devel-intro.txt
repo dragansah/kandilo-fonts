@@ -1,7 +1,7 @@
 # Not sent. To devel@lists.fedoraproject.org, after subscribing to the list
-# at https://lists.fedoraproject.org/admin/lists/devel.lists.fedoraproject.org/
-# and filing the review request. Plain text, no signature. Replace
-# REVIEW_BUG with the Bugzilla number.
+# at https://lists.fedoraproject.org/admin/lists/devel@lists.fedoraproject.org/
+# with the Fedora account. Plain text, no signature, from the account's email.
+# The review request is bug 2604526, filed on 21 Dec 2026.
 
 Subject: Self Introduction: Dragan Shahpaski
 
@@ -14,7 +14,7 @@ in Macedonian schools.
 
 I would like to maintain them in Fedora and have filed a review request:
 
-https://bugzilla.redhat.com/show_bug.cgi?id=REVIEW_BUG
+https://bugzilla.redhat.com/show_bug.cgi?id=2604526
 
 It is my first Fedora package, so I am looking for a sponsor. The package
 builds both families from source with fontmake. It is also waiting for a

@@ -1,7 +1,7 @@
-# Not sent. File at https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&format=fedora-review
-# from the Bugzilla account with the same email as the Fedora account, and
-# add FE-NEEDSPONSOR to "Blocks". Both URLs work: the spec is on GitHub's
-# main branch, and the source RPM is on the release v1.100 since 20 Dec 2026.
+# Filed on 21 Dec 2026 as https://bugzilla.redhat.com/show_bug.cgi?id=2604526
+# (Fedora account dragansah), with this text; it blocks FE-NEEDSPONSOR
+# (bug 177841) since 20:49 UTC. The spec is on GitHub's main branch, and the
+# source RPM is on the release v1.100 since 20 Dec 2026.
 
 Summary: Review Request: kandilo-fonts - Serif and sans-serif fonts with a Macedonian italic
 
@@ -15,7 +15,7 @@ their italic г, д, п, т and ѓ take the shapes taught in Macedonian schools,
 and б keeps its usual shape. Both families are variable fonts with weights
 from 200 to 900; Kandilo also has optical sizes from 8 to 60.
 
-Fedora Account System Username: FAS_USERNAME
+Fedora Account System Username: dragansah
 
 This is my first Fedora package, so I need a sponsor. I am the upstream
 author.
