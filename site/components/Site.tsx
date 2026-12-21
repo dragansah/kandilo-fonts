@@ -1,6 +1,6 @@
 import { PAIRING } from '@/content/shared';
 import type { Dict } from '@/content/types';
-import { RELEASE, SOURCE_URL } from '@/lib/site';
+import { RELEASE, RELEASE_URL, SOURCE_URL } from '@/lib/site';
 import { PageTransition } from './PageTransition';
 import { rich } from './rich';
 import { ScrollReveal } from './ScrollReveal';
@@ -362,6 +362,7 @@ function Download({ t }: { t: Dict }) {
             <span>{d.button.replace('{version}', RELEASE.version)}</span>
             <small>ZIP · {megabytes(RELEASE.zipBytes, t.lang)}</small>
           </a>
+          <p className="download__note">{d.safe}</p>
           <div className="download__cols">
             <div>
               <h3>{d.contentsTitle}</h3>
@@ -398,9 +399,79 @@ function Download({ t }: { t: Dict }) {
               </p>
             </div>
           </div>
+          <DownloadCheck t={t} />
         </div>
       </div>
     </section>
+  );
+}
+
+// The zip's SHA-256, the one GitHub also shows, and once the release is signed its signature, with
+// the commands that check them.
+function DownloadCheck({ t }: { t: Dict }) {
+  const c = t.download.check;
+  const file = RELEASE.zip.split('/').pop() ?? '';
+  const [before, after] = c.github.split('{link}');
+  const width = `certutil -hashfile ${file} SHA256`.length + 3;
+  const sumCommands = [
+    [`shasum -a 256 ${file}`, 'Mac'],
+    [`sha256sum ${file}`, 'Linux'],
+    [`certutil -hashfile ${file} SHA256`, 'Windows'],
+  ]
+    .map(([command, system]) => `${command.padEnd(width)}# ${system}`)
+    .join('\n');
+  const sig = RELEASE.signature;
+  return (
+    <div className="download__check">
+      <h3>{c.title}</h3>
+      <p>{c.sum.replace('{file}', file)}</p>
+      {/* the break opportunity splits the hash into even halves when it doesn't fit on one line */}
+      <p className="hash" lang="en">
+        <code>
+          {RELEASE.zipSha256.slice(0, 32)}
+          <wbr />
+          {RELEASE.zipSha256.slice(32)}
+        </code>
+      </p>
+      <p>
+        {before}
+        <a className="text-link" href={RELEASE_URL}>
+          {c.githubLink.replace('{version}', RELEASE.version)}
+        </a>
+        {after}
+      </p>
+      {sig && (
+        <>
+          <p>{c.signed.replace('{author}', t.author.name)}</p>
+          <p className="hash" lang="en">
+            <code>{sig.fingerprint}</code>
+          </p>
+          <p className="download__links">
+            <a className="text-link" href={sig.zip}>
+              {c.signature}
+            </a>
+            <a className="text-link" href={sig.key}>
+              {c.key}
+            </a>
+          </p>
+        </>
+      )}
+      <details className="download__how">
+        <summary>{c.how}</summary>
+        <p>{c.howSum}</p>
+        <pre className="code" lang="en">
+          <code>{sumCommands}</code>
+        </pre>
+        {sig && (
+          <>
+            <p>{c.howSig}</p>
+            <pre className="code" lang="en">
+              <code>{`gpg --import ${sig.key.split('/').pop()}\ngpg --verify ${file}.asc ${file}`}</code>
+            </pre>
+          </>
+        )}
+      </details>
+    </div>
   );
 }
 

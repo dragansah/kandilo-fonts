@@ -7,12 +7,17 @@
 //   app/fonts/KandiloSans-Roman.woff2, -Italic.woff2       Kandilo Sans, for its section and the tester
 //   public/downloads/kandilo-fonts-<version>.zip           the release zip from ../dist, byte for byte
 //   public/downloads/OFL.txt                               the licence, to read online
-//   content/release.json                                   version, zip size and author, for the page
+//   public/downloads/kandilo-fonts-<version>.zip.asc       the zip's signature, once the release is signed
+//   public/downloads/kandilo-signing-key.asc               the public key that signed it, ../signing-key.asc
+//   content/release.json                                   version, zip size, SHA-256, signature and author
 //
 // The download is the same file as the one on the GitHub release, so its README is written in
 // ../scripts/make_release.py.
 
+import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -62,13 +67,54 @@ fs.mkdirSync(downloads, { recursive: true });
 fs.copyFileSync(zip, path.join(downloads, zipName));
 fs.copyFileSync(path.join(fonts, 'OFL.txt'), path.join(downloads, 'OFL.txt'));
 
+const zipSha256 = crypto.createHash('sha256').update(fs.readFileSync(zip)).digest('hex');
+
+// The signature, once the release is signed (../README.md, "Signing a release"). gpgv checks it
+// against ../signing-key.asc before anything is copied, so the page never offers a signature that
+// fails, and the fingerprint it shows comes from that same key file.
+let signature;
+const sig = `${zip}.asc`;
+if (fs.existsSync(sig)) {
+  const keyFile = path.join(project, 'signing-key.asc');
+  if (!fs.existsSync(keyFile)) throw new Error(`dist/${zipName}.asc is there but signing-key.asc is missing`);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kandilo-key-'));
+  try {
+    const keyring = path.join(tmp, 'key.gpg');
+    execFileSync('gpg', ['--batch', '--yes', '--dearmor', '--output', keyring, keyFile]);
+    try {
+      execFileSync('gpgv', ['--keyring', keyring, sig, zip], { stdio: 'pipe' });
+    } catch {
+      throw new Error(`dist/${zipName}.asc does not verify against signing-key.asc: sign the zip again`);
+    }
+    const fpr = execFileSync('gpg', ['--batch', '--with-colons', '--show-keys', keyFile], { encoding: 'utf8' })
+      .split('\n')
+      .find((line) => line.startsWith('fpr:'))
+      ?.split(':')[9];
+    if (!fpr) throw new Error('signing-key.asc has no fingerprint');
+    fs.copyFileSync(sig, path.join(downloads, `${zipName}.asc`));
+    fs.copyFileSync(keyFile, path.join(downloads, 'kandilo-signing-key.asc'));
+    signature = {
+      zip: `/downloads/${zipName}.asc`,
+      key: '/downloads/kandilo-signing-key.asc',
+      fingerprint: fpr.match(/.{4}/g).join(' '),
+    };
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 const release = {
   version,
   zip: `/downloads/${zipName}`,
   zipBytes: fs.statSync(path.join(downloads, zipName)).size,
+  zipSha256,
+  ...(signature ? { signature } : {}),
   ofl: '/downloads/OFL.txt',
   author,
   authorUrl,
 };
 fs.writeFileSync(path.join(site, 'content', 'release.json'), JSON.stringify(release, null, 2) + '\n');
-console.log(`Kandilo ${version}: ${zipName} ${(release.zipBytes / 1e6).toFixed(1)} MB, web fonts in app/fonts/`);
+console.log(
+  `Kandilo ${version}: ${zipName} ${(release.zipBytes / 1e6).toFixed(1)} MB, sha256 ${zipSha256.slice(0, 12)}…, ` +
+    `${signature ? 'signed' : 'not signed yet'}; web fonts in app/fonts/`,
+);

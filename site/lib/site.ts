@@ -13,12 +13,18 @@ export const LIVE = false;
 export const SOURCE_URL = 'https://github.com/dragansah/kandilo-fonts';
 
 // Written by scripts/sync-fonts.mjs from font.toml and the release zip it copies. The author and
-// the LinkedIn address come from designer and designer_url in font.toml.
+// the LinkedIn address come from designer and designer_url in font.toml. zipSha256 is the zip's
+// SHA-256, the one GitHub also shows on the release; signature is there once the zip is signed.
 export const RELEASE: {
   version: string;
   zip: string;
   zipBytes: number;
+  zipSha256: string;
+  signature?: { zip: string; key: string; fingerprint: string };
   ofl: string;
   author: string;
   authorUrl: string;
 } = release;
+
+// The GitHub release that carries the same zip.
+export const RELEASE_URL = `${SOURCE_URL}/releases/tag/v${release.version}`;

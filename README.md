@@ -43,6 +43,7 @@ In Kandilo Sans:
 | `fontconfig/` | Rules that make Kandilo the serif, and Kandilo Sans the sans-serif, for Macedonian text on Linux. |
 | `packaging/` | The Debian package (fonts-kandilo) and the Arch AUR package (ttf-kandilo). See its README. |
 | `site/` | The specimen and download website (Next.js, for Vercel). See its README. |
+| `signing-key.asc` | The public key that signs the release files: Dragan Shahpaski, fingerprint ED4D 6E71 0348 B043 1666 7297 3B14 BD9E DBE4 3760. |
 
 ## Using it
 
@@ -116,6 +117,18 @@ scripts/fetch_upstream.sh
 ```
 
 `make_release.py` writes the two release files to `dist/` (git-ignored): `kandilo-1.100.tar.xz`, the sources with Adobe's at the pinned commits, which build with no network, and `kandilo-fonts-1.100.zip`, the fonts with the fontconfig rules. Both are byte-identical on every run. The Linux packages are built from them, and the website's download is the same zip (`npm run fonts` in `site/`).
+
+### Signing a release
+
+The author then signs both files with the key in `signing-key.asc`. GnuPG asks for the passphrase:
+
+```bash
+export GPG_TTY=$(tty)
+gpg --armor --detach-sign --local-user 3B14BD9EDBE43760 dist/kandilo-fonts-1.100.zip
+gpg --armor --detach-sign --local-user 3B14BD9EDBE43760 dist/kandilo-1.100.tar.xz
+```
+
+The signatures, `dist/kandilo-fonts-1.100.zip.asc` and `dist/kandilo-1.100.tar.xz.asc`, go on the GitHub release next to the two files. `npm run fonts` in `site/` checks the zip's signature against `signing-key.asc` with gpgv, and refuses one that fails, before it puts the signature, the key and the fingerprint on the website. Anyone can check a file with `gpg --verify kandilo-fonts-1.100.zip.asc kandilo-fonts-1.100.zip` after importing the key.
 
 ## Settings
 

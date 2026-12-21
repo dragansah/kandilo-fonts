@@ -54,6 +54,8 @@ export type Dict = {
     title: string;
     text: string[];
     button: string;
+    // under the button: what the zip holds
+    safe: string;
     contentsTitle: string;
     contents: string[];
     license: string;
@@ -61,6 +63,19 @@ export type Dict = {
     creditsTitle: string;
     credits: string[];
     trademark: string;
+    // the zip's SHA-256 and signature; {file}, {link}, {version} and {author} are filled in
+    check: {
+      title: string;
+      sum: string;
+      github: string;
+      githubLink: string;
+      signed: string;
+      signature: string;
+      key: string;
+      how: string;
+      howSum: string;
+      howSig: string;
+    };
   };
   // credit and profile frame the author's name; the name links to the LinkedIn address in font.toml
   author: { name: string; credit: string; profile: string };
