@@ -1,6 +1,6 @@
-version=4
+Version: 5
 
 # Each GitHub release vX must carry kandilo-X.tar.xz; see packaging/README.md.
-opts="searchmode=plain" \
-  https://api.github.com/repos/dragansah/kandilo-fonts/releases?per_page=50 \
-  https://github.com/dragansah/kandilo-fonts/releases/download/v?[\d.]+/kandilo-(\d[\d.]*)\.tar\.xz
+Source: https://api.github.com/repos/dragansah/kandilo-fonts/releases?per_page=50
+Matching-Pattern: https://github.com/dragansah/kandilo-fonts/releases/download/v?[\d.]+/kandilo-(\d[\d.]*)\.tar\.xz
+Searchmode: plain
