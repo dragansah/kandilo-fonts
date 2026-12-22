@@ -25,7 +25,7 @@ Fedora's package installs them as `55-kandilo-fonts.conf` and `55-kandilo-sans-f
 
 Both packages expect them as files of the GitHub release `v1.100` of https://github.com/dragansah/kandilo-fonts. To host them elsewhere, change `debian/watch`, `debian/upstream/metadata`, `Source:` in `debian/copyright`, and `source` in `aur/PKGBUILD` and `aur/.SRCINFO`. After a new release, update the sha256 in both AUR files.
 
-The release v1.100 also carries `kandilo-fonts-1.100-1.fc46.src.rpm`, the Fedora source package the review request points to. Debian's watch file still finds only the tarball there.
+The release v1.100 also carries `kandilo-fonts-1.100-1.fc46.src.rpm`, the Fedora source package the review request points to. Debian's watch file still finds only the tarball there. Since 21 Dec 2026 the release also carries `kandilo-fonts-1.100.zip.asc` and `kandilo-1.100.tar.xz.asc`, signatures made with the key in `../signing-key.asc`. The watch file's plain search also matches the start of the tarball's `.asc` address, which gives the same URL, so it still sees one tarball (checked against GitHub's releases API, not with uscan). A later upload can make the watch file check the tarball's signature, with `pgpsigurlmangle` and `debian/upstream/signing-key.asc`; that clears mentors' experimental `debian-watch-does-not-check-openpgp-signature`.
 
 ## What was checked
 

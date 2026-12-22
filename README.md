@@ -130,6 +130,8 @@ gpg --armor --detach-sign --local-user 3B14BD9EDBE43760 dist/kandilo-1.100.tar.x
 
 The signatures, `dist/kandilo-fonts-1.100.zip.asc` and `dist/kandilo-1.100.tar.xz.asc`, go on the GitHub release next to the two files. `npm run fonts` in `site/` checks the zip's signature against `signing-key.asc` with gpgv, and refuses one that fails, before it puts the signature, the key and the fingerprint on the website. Anyone can check a file with `gpg --verify kandilo-fonts-1.100.zip.asc kandilo-fonts-1.100.zip` after importing the key.
 
+Release v1.100 was signed on 21 Dec 2026: both signatures are on the GitHub release, and www.kandilo.mk shows the zip's signature, the key and its fingerprint.
+
 ## Settings
 
 `font.toml` holds the family names, version, copyright holder, designer and designer URL, and the two open letterform choices, which both families follow:

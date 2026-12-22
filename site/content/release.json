@@ -3,6 +3,11 @@
   "zip": "/downloads/kandilo-fonts-1.100.zip",
   "zipBytes": 4173952,
   "zipSha256": "5ca035918f48db491cce61cf0154508c2bc3a844fac23c2f2fb426796cad6156",
+  "signature": {
+    "zip": "/downloads/kandilo-fonts-1.100.zip.asc",
+    "key": "/downloads/kandilo-signing-key.asc",
+    "fingerprint": "ED4D 6E71 0348 B043 1666 7297 3B14 BD9E DBE4 3760"
+  },
   "ofl": "/downloads/OFL.txt",
   "author": "Dragan Shahpaski",
   "authorUrl": "https://www.linkedin.com/in/dragan-sahpaski"
