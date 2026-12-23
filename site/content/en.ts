@@ -93,7 +93,7 @@ export const en: Dict = {
       {
         title: 'Web',
         text: [
-          'Tag the page as Macedonian with lang="mk". Browsers switch to the Macedonian forms by themselves. The web fonts are in the package.',
+          'Tag the page as Macedonian with lang="mk". Browsers switch to the Macedonian forms by themselves. The web fonts are in the zip.',
         ],
         code: WEB_SNIPPET,
       },
@@ -120,12 +120,12 @@ export const en: Dict = {
     eyebrow: 'Download',
     title: 'Free for everyone',
     text: [
-      'The package also holds Kandilo Sans, the sans-serif companion to Kandilo, for headings, with the same Macedonian italic.',
+      'The zip also holds Kandilo Sans, the sans-serif companion to Kandilo, for headings, with the same Macedonian italic.',
       'Both are licensed under the SIL Open Font License 1.1. Use them in print, on the web and in apps, including commercial work. Embed them and modify them. Modified versions stay under the same licence.',
     ],
     button: 'Download Kandilo {version}',
-    safe: 'The package holds only fonts and text files, no programs.',
-    contentsTitle: 'In the package',
+    safe: 'The zip holds only fonts and text files, no programs.',
+    contentsTitle: 'In the zip',
     contents: [
       'Kandilo and Kandilo Sans, roman and italic: variable TTF',
       'Kandilo MK and Kandilo Sans MK, for InDesign, Figma and Word',
@@ -143,7 +143,7 @@ export const en: Dict = {
       sum: 'Checksum (SHA-256) of {file}:',
       github: 'GitHub shows the same checksum on {link}.',
       githubLink: 'the release page for {version}',
-      signed: "The package is signed with {author}'s key. Key fingerprint:",
+      signed: "The zip is signed with {author}'s key. Key fingerprint:",
       signature: 'Signature',
       key: 'Public key',
       how: 'How to check',
