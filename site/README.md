@@ -48,10 +48,7 @@ Vercel uploads only this folder. That's why the fonts, the zip and the images ar
 
 ## Going public
 
-The site starts hidden from search engines. `LIVE = false` in `lib/site.ts` puts `noindex` on every page and closes `robots.txt`. When the font is ready to announce:
-
-1. Set `LIVE = true`.
-2. Deploy with `--prod`.
+The site started hidden from search engines: `LIVE = false` in `lib/site.ts` put `noindex` on every page and closed `robots.txt`. On 23 Dec 2026 `LIVE` became `true`. Since then `robots.txt` lets every crawler in and points to https://www.kandilo.mk/sitemap.xml, and the pages carry no `noindex`. The sitemap lists both language versions with the same hreflang links the pages carry, x-default included. Setting `LIVE` back to `false` and deploying with `--prod` hides the site again.
 
 Canonical links, the sitemap and the share cards use https://www.kandilo.mk, set in `lib/site.ts`.
 

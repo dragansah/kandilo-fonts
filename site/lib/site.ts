@@ -7,7 +7,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL ? 'https://www.kandilo.mk' : 'http://localhost:8141');
 
 // false keeps search engines out: every page is noindex and robots.txt is closed. Set to true to open the site.
-export const LIVE = false;
+export const LIVE = true;
 
 // The sources, the release files and the Linux packaging.
 export const SOURCE_URL = 'https://github.com/dragansah/kandilo-fonts';
